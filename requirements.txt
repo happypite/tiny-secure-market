@@ -4,4 +4,4 @@ Pillow>=10.4,<13
 psycopg[binary]>=3.2,<4
 redis>=5,<7
 bandit>=1.7,<2
-pip-audit>=2.7,<3
+pip-audit>=2.10.1,<3
