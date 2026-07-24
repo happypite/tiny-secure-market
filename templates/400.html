@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}잘못된 요청 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow error-page">
+  <span class="eyebrow">REQUEST ERROR</span>
+  <h1>요청을 처리할 수 없습니다.</h1>
+  <p class="muted">입력값이나 요청 형식이 올바르지 않습니다. 이전 화면에서 내용을 다시 확인해 주세요.</p>
+  <div class="form-actions">
+    <a class="button" href="{% url 'product_list' %}">상품 목록</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}내 정보 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="profile-hero panel">
+  <div class="avatar xl">{{ user.username|first|upper }}</div>
+  <div class="profile-copy">
+    <span class="eyebrow">MY ACCOUNT</span>
+    <h1>{{ user.username }}</h1>
+    <p>{{ user.get_status_display }} 사용자 · 내 활동과 거래 정보를 관리할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="quick-link-grid">
+  <a class="quick-link-card" href="{% url 'product_my_list' %}">
+    <span class="quick-icon">▦</span>
+    <strong>내 상품</strong>
+    <span>등록한 상품과 판매 상태 확인</span>
+  </a>
+  <a class="quick-link-card" href="{% url 'conversation_list' %}">
+    <span class="quick-icon">✉</span>
+    <strong>메시지</strong>
+    <span>판매자·구매자와 대화</span>
+  </a>
+  <a class="quick-link-card" href="{% url 'wallet_dashboard' %}">
+    <span class="quick-icon">P</span>
+    <strong>포인트</strong>
+    <span>잔액과 송금 내역 확인</span>
+  </a>
+  <a class="quick-link-card" href="{% url 'report_list' %}">
+    <span class="quick-icon">!</span>
+    <strong>신고 내역</strong>
+    <span>접수 내용과 처리 상태 확인</span>
+  </a>
+</section>
+
+<section class="panel safety-guide">
+  <h2>안전 거래 안내</h2>
+  <p>일반 사용자는 의심스러운 사용자·상품·메시지를 신고할 수 있습니다. 관리자가 신고 내용을 검토한 뒤 필요하면 계정 정지와 상품 숨김 조치를 수행합니다.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}신고 접수 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="page-heading compact">
+  <div>
+    <span class="eyebrow danger-text">SAFETY REPORT</span>
+    <h1>신고 접수</h1>
+    <p>관리자가 내용을 검토한 뒤 필요한 경우 계정 정지 또는 상품 숨김 조치를 수행합니다.</p>
+  </div>
+</section>
+
+<section class="panel narrow form-panel">
+  <div class="report-target-card">
+    <span class="meta-label">신고 대상</span>
+    {% if target_user %}
+      <div class="seller-card">
+        <span class="avatar">{{ target_user.username|first|upper }}</span>
+        <div><strong>{{ target_user.username }}</strong><p>플랫폼 사용자</p></div>
+      </div>
+    {% elif target_product %}
+      <strong>{{ target_product.title }}</strong>
+      <p class="muted">{{ target_product.price|intcomma }}P · 판매자 {{ target_product.seller.username }}</p>
+    {% elif target_message %}
+      <strong>{{ target_message.sender.username }} 사용자의 메시지</strong>
+      <p class="snapshot-box">{{ target_message.body|truncatechars:160 }}</p>
+    {% endif %}
+  </div>
+
+  <form method="post" class="market-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="form-alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    {% endif %}
+    <div class="field-group">
+      <label for="{{ form.reason.id_for_label }}">신고 사유</label>
+      {{ form.reason }}
+      {% for error in form.reason.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field-group">
+      <label for="{{ form.detail.id_for_label }}">상세 내용</label>
+      {{ form.detail }}
+      {% for error in form.detail.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <p class="field-help">발생한 상황과 확인한 내용을 구체적으로 작성해 주세요.</p>
+    </div>
+    <div class="form-actions">
+      <a class="button secondary" href="{% url 'product_list' %}">취소</a>
+      <button class="danger" type="submit">신고 접수</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

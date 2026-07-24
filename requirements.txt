@@ -1,0 +1,7 @@
+Django==5.2.16
+argon2-cffi>=23.1,<26
+Pillow>=10.4,<13
+psycopg[binary]>=3.2,<4
+redis>=5,<7
+bandit>=1.7,<2
+pip-audit>=2.7,<3

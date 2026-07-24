@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="사용자 간 중고거래 플랫폼 Tiny Secure Market">
+  <title>{% block title %}Tiny Secure Market{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'product_list' %}">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Tiny Secure</strong>
+          <small>MARKET</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="{% url 'product_list' %}" {% if active_section == "products" %}aria-current="page"{% endif %}>상품</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'product_my_list' %}" {% if active_section == "my_products" %}aria-current="page"{% endif %}>내 상품</a>
+          <a href="{% url 'conversation_list' %}" {% if active_section == "messages" %}aria-current="page"{% endif %}>메시지</a>
+          <a href="{% url 'wallet_dashboard' %}" {% if active_section == "wallet" %}aria-current="page"{% endif %}>포인트</a>
+          <a href="{% url 'report_list' %}" {% if active_section == "reports" %}aria-current="page"{% endif %}>신고 내역</a>
+          {% if user.is_staff %}<a class="admin-link" href="{% url 'admin:index' %}">관리자</a>{% endif %}
+        {% endif %}
+      </nav>
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          <a class="user-pill" href="{% url 'profile' %}">
+            <span class="avatar tiny">{{ user.username|first|upper }}</span>
+            <span>{{ user.username }}</span>
+          </a>
+          <a class="button compact" href="{% url 'product_create' %}">상품 등록</a>
+          <form class="inline action-form" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="button ghost compact" type="submit">로그아웃</button>
+          </form>
+        {% else %}
+          <a class="button ghost compact" href="{% url 'login' %}">로그인</a>
+          <a class="button compact" href="{% url 'signup' %}">회원가입</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    {% if messages %}
+      <section class="messages" aria-live="polite">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </section>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Tiny Secure Market</strong>
+        <p>거래 전 상품과 상대방을 확인하고, 의심스러운 활동은 플랫폼 신고 기능으로 알려주세요.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{% url 'product_list' %}">상품 목록</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'report_list' %}">신고 내역</a>
+          <a href="{% url 'profile' %}">내 정보</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

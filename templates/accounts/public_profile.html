@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ profile_user.username }} 프로필 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="profile-hero panel">
+  <div class="avatar xl">{{ profile_user.username|first|upper }}</div>
+  <div class="profile-copy">
+    <span class="eyebrow">SELLER PROFILE</span>
+    <h1>{{ profile_user.username }}</h1>
+    <p>플랫폼 가입 {{ profile_user.date_joined|date:"Y년 m월" }} · {{ profile_user.get_status_display }} 사용자</p>
+  </div>
+  {% if user.is_authenticated and user != profile_user %}
+    <div class="profile-actions">
+      <a class="button secondary" href="{% url 'report_user' profile_user.public_id %}">사용자 신고</a>
+      {% if user.is_staff %}
+        {% if can_activate_profile %}
+          <a class="button secondary" href="{% url 'moderator_activate_user' profile_user.public_id %}">사용자 활성화</a>
+        {% elif can_suspend_profile %}
+          <a class="button danger" href="{% url 'moderator_block_user' profile_user.public_id %}">관리자 계정 정지</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<section class="page-heading compact">
+  <div>
+    <h2>{{ profile_user.username }}님의 판매 중 상품</h2>
+    <p>현재 공개되어 거래할 수 있는 상품입니다.</p>
+  </div>
+</section>
+
+<section class="grid">
+  {% for product in page_obj %}
+    <article class="card product-card">
+      {% with image=product.images.first %}
+        {% if image %}
+          <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }}" loading="lazy">
+        {% else %}
+          <div class="image-placeholder">이미지 없음</div>
+        {% endif %}
+      {% endwith %}
+      <div class="card-body">
+        <span class="category-chip">{{ product.get_category_display }}</span>
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h3>
+        <p class="card-price">{{ product.price|intcomma }}P</p>
+      </div>
+    </article>
+  {% empty %}
+    <div class="empty-state panel">
+      <h3>판매 중인 상품이 없습니다.</h3>
+      <p>현재 공개된 상품이 없습니다.</p>
+    </div>
+  {% endfor %}
+</section>
+
+{% if page_obj.has_other_pages %}
+  <nav class="pagination">
+    {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">이전</a>{% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">다음</a>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}지갑 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="wallet-hero panel">
+  <div>
+    <span class="eyebrow">MY WALLET</span>
+    <h1>보유 포인트</h1>
+    <p class="wallet-balance">{{ wallet.balance|intcomma }}<span>P</span></p>
+    <p>플랫폼 사용자에게 포인트를 직접 보냅니다. 송금은 상품 구매나 에스크로와 연결되지 않으며 완료 후 자동 취소되지 않습니다.</p>
+  </div>
+  <a class="button wallet-send-button" href="{% url 'transfer_create' %}">포인트 송금</a>
+</section>
+
+<section class="wallet-grid">
+  <section class="panel">
+    <div class="section-title-row">
+      <div>
+        <h2>송금 내역</h2>
+        <p class="muted">내가 보내거나 받은 사용자 간 포인트 이동 내역입니다.</p>
+      </div>
+    </div>
+    <div class="transaction-list">
+      {% for transfer in transfers %}
+        <div class="transaction-row">
+          <span class="transaction-icon {% if transfer.sender == user %}outgoing{% else %}incoming{% endif %}">
+            {% if transfer.sender == user %}↑{% else %}↓{% endif %}
+          </span>
+          <div class="transaction-main">
+            <strong>{% if transfer.sender == user %}{{ transfer.receiver.username }}님에게 송금{% else %}{{ transfer.sender.username }}님에게 받음{% endif %}</strong>
+            <span>{{ transfer.created_at|date:"Y-m-d H:i" }}</span>
+          </div>
+          <strong class="transaction-amount {% if transfer.sender == user %}negative{% else %}positive{% endif %}">
+            {% if transfer.sender == user %}-{% else %}+{% endif %}{{ transfer.amount|intcomma }}P
+          </strong>
+        </div>
+      {% empty %}
+        <div class="empty-state"><p>송금 내역이 없습니다.</p></div>
+      {% endfor %}
+    </div>
+    {% if transfer_page.has_other_pages %}
+      <nav class="pagination" aria-label="송금 내역 페이지">
+        {% if transfer_page.has_previous %}<a href="{% querystring transfer_page=transfer_page.previous_page_number %}">이전</a>{% endif %}
+        <span>{{ transfer_page.number }} / {{ transfer_page.paginator.num_pages }}</span>
+        {% if transfer_page.has_next %}<a href="{% querystring transfer_page=transfer_page.next_page_number %}">다음</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="section-title-row">
+      <div>
+        <h2>관리자 포인트 지급·차감 내역</h2>
+        <p class="muted">이 내역은 이벤트 지급, 오류 보상 또는 정책에 따른 관리자 지급·차감 기록입니다.</p>
+      </div>
+    </div>
+    <div class="transaction-list">
+      {% for adjustment in adjustments %}
+        <div class="transaction-row">
+          <span class="transaction-icon {% if adjustment.adjustment_type == 'credit' %}incoming{% else %}outgoing{% endif %}">
+            {% if adjustment.adjustment_type == 'credit' %}+{% else %}-{% endif %}
+          </span>
+          <div class="transaction-main">
+            <strong>{{ adjustment.get_adjustment_type_display }} · {{ adjustment.reason }}</strong>
+            <span>조정 후 잔액 {{ adjustment.balance_after|intcomma }}P · {{ adjustment.created_at|date:"Y-m-d H:i" }}</span>
+          </div>
+          <strong class="transaction-amount {% if adjustment.adjustment_type == 'credit' %}positive{% else %}negative{% endif %}">
+            {% if adjustment.adjustment_type == 'credit' %}+{% else %}-{% endif %}{{ adjustment.amount|intcomma }}P
+          </strong>
+        </div>
+      {% empty %}
+        <div class="empty-state">
+          <p>관리자가 지급하거나 차감한 포인트 내역이 없습니다.</p>
+        </div>
+      {% endfor %}
+    </div>
+    {% if adjustment_page.has_other_pages %}
+      <nav class="pagination" aria-label="관리자 포인트 내역 페이지">
+        {% if adjustment_page.has_previous %}<a href="{% querystring adjustment_page=adjustment_page.previous_page_number %}">이전</a>{% endif %}
+        <span>{{ adjustment_page.number }} / {{ adjustment_page.paginator.num_pages }}</span>
+        {% if adjustment_page.has_next %}<a href="{% querystring adjustment_page=adjustment_page.next_page_number %}">다음</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

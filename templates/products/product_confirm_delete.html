@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}상품 삭제 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow moderation-confirm-card">
+  <span class="eyebrow danger-text">DELETE PRODUCT</span>
+  <h1>상품을 삭제할까요?</h1>
+  <p><strong>{{ product.title }}</strong> 상품은 삭제 후 공개 목록에서 사라지고 다시 수정할 수 없습니다.</p>
+  <div class="secure-notice delete-notice">
+    <strong>삭제 전 확인</strong>
+    <p>신고 및 감사 기록 보존을 위해 관련 데이터 일부는 서버 정책에 따라 유지될 수 있습니다.</p>
+  </div>
+  <form method="post" action="{% url 'product_delete' product.public_id %}" class="form-actions">
+    {% csrf_token %}
+    <a class="button secondary" href="{{ product.get_absolute_url }}">취소</a>
+    <button class="danger" type="submit">상품 삭제</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}판매 완료 확인 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow moderation-confirm-card">
+  <span class="eyebrow">MARK SOLD</span>
+  <h1>판매 완료로 변경할까요?</h1>
+  <p><strong>{{ product.title }}</strong> 상품은 판매 완료 후 공개 상품 목록에서 제외됩니다.</p>
+  <div class="secure-notice">
+    <strong>변경 전 확인</strong>
+    <p>판매 완료 상태는 일반 사용자가 직접 수정할 수 없습니다. 실수로 변경하지 않도록 거래 상태를 다시 확인하세요.</p>
+  </div>
+  <form method="post" action="{% url 'product_mark_sold' product.public_id %}" class="form-actions">
+    {% csrf_token %}
+    <a class="button secondary" href="{{ product.get_absolute_url }}">취소</a>
+    <button type="submit">판매 완료</button>
+  </form>
+</section>
+{% endblock %}

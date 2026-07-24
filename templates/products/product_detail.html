@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ product.title }} - Tiny Secure Market{% endblock %}
+{% block content %}
+<article class="product-detail-layout">
+  <section class="gallery panel">
+    {% for image in product.images.all %}
+      <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }} 이미지 {{ forloop.counter }}">
+    {% empty %}
+      <div class="image-placeholder large">이미지 없음</div>
+    {% endfor %}
+  </section>
+
+  <section class="panel product-summary-card">
+    <div class="badge-row">
+      <span class="status-badge">{{ product.get_category_display }}</span>
+      <span class="status-badge {% if product.status == 'sold' %}sold{% endif %}">{{ product.get_status_display }}</span>
+      {% if product.moderation_status == "hidden" %}<span class="status-badge danger-soft">관리자 검토 중</span>{% endif %}
+    </div>
+    <h1>{{ product.title }}</h1>
+    <p class="price">{{ product.price|intcomma }}P</p>
+
+    <div class="seller-card">
+      <a class="avatar" href="{% url 'public_profile' product.seller.public_id %}" aria-label="{{ product.seller.username }} 프로필">
+        {{ product.seller.username|first|upper }}
+      </a>
+      <div>
+        <span class="meta-label">판매자</span>
+        <a class="seller-name" href="{% url 'public_profile' product.seller.public_id %}">{{ product.seller.username }}</a>
+        <p>플랫폼 가입 사용자 · 등록 상품을 프로필에서 확인할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="product-description">
+      <h2>상품 설명</h2>
+      <p>{{ product.description|linebreaksbr }}</p>
+    </div>
+
+    {% if is_restricted_review %}
+      <div class="secure-notice restricted-review-notice" role="status">
+        <strong>관리자 조사 모드</strong>
+        <p>제한된 상품을 관리자 권한으로 열람 중입니다. 일반 구매, 대화, 신고 기능은 이 화면에서 사용할 수 없습니다.</p>
+      </div>
+    {% endif %}
+
+    <div class="actions product-actions">
+      {% if user.is_authenticated and user == product.seller %}
+        {% if product.status == "active" and product.moderation_status == "visible" %}
+          <a class="button" href="{% url 'product_update' product.public_id %}">수정</a>
+          <a class="button secondary" href="{% url 'product_sold_confirm' product.public_id %}">판매 완료</a>
+          <a class="button danger" href="{% url 'product_delete_confirm' product.public_id %}">삭제</a>
+        {% endif %}
+      {% elif user.is_authenticated and not is_restricted_review %}
+        {% if can_start_conversation %}
+        <form class="inline action-form primary-action" method="post" action="{% url 'start_conversation' product.public_id %}">
+          {% csrf_token %}
+          <button type="submit">판매자와 대화하기</button>
+        </form>
+        {% endif %}
+        {% if can_report_product %}
+          <a class="button secondary" href="{% url 'report_product' product.public_id %}">상품 신고</a>
+        {% endif %}
+        {% if can_report_seller %}
+          <a class="button secondary" href="{% url 'report_user' product.seller.public_id %}">판매자 신고</a>
+        {% endif %}
+        {% if can_moderator_block_seller %}
+          <a class="button danger" href="{% url 'moderator_block_user' product.seller.public_id %}">관리자 계정 정지</a>
+        {% endif %}
+      {% elif not is_restricted_review %}
+        <a class="button full-width" href="{% url 'login' %}?next={{ request.path|urlencode }}">로그인 후 대화하기</a>
+      {% endif %}
+    </div>
+  </section>
+</article>
+{% endblock %}

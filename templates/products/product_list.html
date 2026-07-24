@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}상품 목록 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="toolbar product-toolbar">
+  <div>
+    <span class="eyebrow">MARKET</span>
+    <h1>상품 목록</h1>
+    <p class="muted">플랫폼 사용자들이 등록한 상품을 검색해 보세요.</p>
+  </div>
+  <form method="get" class="search-form" aria-label="상품 검색 및 필터">
+    <div class="search-control">
+      <label class="sr-only" for="product-search">상품 검색</label>
+      <input id="product-search" type="search" name="q" value="{{ query }}" maxlength="100" placeholder="상품 검색">
+    </div>
+    <div class="search-control">
+      <label class="sr-only" for="product-category">카테고리</label>
+      <select id="product-category" name="category">
+        <option value="">전체 카테고리</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="search-control">
+      <label class="sr-only" for="product-sort">정렬</label>
+      <select id="product-sort" name="sort">
+        <option value="newest" {% if sort == "newest" %}selected{% endif %}>최신순</option>
+        <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>낮은 가격순</option>
+        <option value="price_high" {% if sort == "price_high" %}selected{% endif %}>높은 가격순</option>
+      </select>
+    </div>
+    <div class="search-actions">
+      <button type="submit">검색</button>
+      {% if has_active_filters %}
+        <a class="button secondary" href="{% url 'product_list' %}">초기화</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="result-summary" aria-live="polite">
+  {% if has_active_filters %}
+    <p>
+      {% if query %}<a class="filter-chip removable" href="{{ clear_query_url }}">검색어: {{ query }} <span aria-hidden="true">×</span><span class="sr-only">검색어 조건 제거</span></a>{% endif %}
+      {% if active_category_label %}<a class="filter-chip removable" href="{{ clear_category_url }}">카테고리: {{ active_category_label }} <span aria-hidden="true">×</span><span class="sr-only">카테고리 조건 제거</span></a>{% endif %}
+      {% if sort == "price_low" %}<a class="filter-chip removable" href="{{ clear_sort_url }}">낮은 가격순 <span aria-hidden="true">×</span><span class="sr-only">정렬 조건 제거</span></a>{% elif sort == "price_high" %}<a class="filter-chip removable" href="{{ clear_sort_url }}">높은 가격순 <span aria-hidden="true">×</span><span class="sr-only">정렬 조건 제거</span></a>{% endif %}
+      <strong>{{ result_count }}개</strong>의 상품을 찾았습니다.
+    </p>
+  {% else %}
+    <p>현재 공개된 상품 <strong>{{ result_count }}개</strong></p>
+  {% endif %}
+</section>
+
+<section class="grid">
+  {% for product in page_obj %}
+    <article class="card product-card">
+      {% with image=product.prefetched_images.0 %}
+        {% if image %}
+          <a class="product-card-media" href="{{ product.get_absolute_url }}" aria-label="{{ product.title }} 상세 보기">
+            <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }}" loading="lazy">
+          </a>
+        {% else %}
+          <a class="product-card-media" href="{{ product.get_absolute_url }}" aria-label="{{ product.title }} 상세 보기">
+            <div class="image-placeholder">이미지 없음</div>
+          </a>
+        {% endif %}
+      {% endwith %}
+      <div class="card-body">
+        <span class="category-chip">{{ product.get_category_display }}</span>
+        <h2><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h2>
+        <p class="card-price">{{ product.price|intcomma }}P</p>
+        <a class="seller-inline" href="{% url 'public_profile' product.seller.public_id %}">
+          <span class="avatar small">{{ product.seller.username|first|upper }}</span>
+          <span>{{ product.seller.username }}</span>
+        </a>
+      </div>
+    </article>
+  {% empty %}
+    <div class="empty-state panel">
+      {% if has_active_filters %}
+        <h2>검색 조건과 일치하는 상품이 없습니다.</h2>
+        <p>검색어를 줄이거나 카테고리를 변경해 보세요.</p>
+        <a class="button secondary" href="{% url 'product_list' %}">검색 조건 초기화</a>
+      {% else %}
+        <h2>등록된 상품이 없습니다.</h2>
+        <p>다른 사용자가 상품을 등록하면 이곳에 표시됩니다.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</section>
+
+{% if page_obj.has_other_pages %}
+  <nav class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="{% querystring page=page_obj.previous_page_number %}">이전</a>
+    {% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="{% querystring page=page_obj.next_page_number %}">다음</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

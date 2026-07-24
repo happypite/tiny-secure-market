@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}내 상품 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <h1>내 상품</h1>
+  <a class="button" href="{% url 'product_create' %}">상품 등록</a>
+</section>
+
+<section class="grid">
+  {% for product in page_obj %}
+    <article class="card product-card">
+      {% with image=product.prefetched_images.0 %}
+        {% if product.status == "deleted" %}
+          <div class="image-placeholder">삭제된 상품</div>
+        {% elif image %}
+          <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }}" loading="lazy">
+        {% else %}
+          <div class="image-placeholder">이미지 없음</div>
+        {% endif %}
+      {% endwith %}
+      <div class="card-body">
+        <div class="badge-row">
+          <span class="category-chip">{{ product.get_category_display }}</span>
+          <span class="status-badge">{{ product.get_status_display }}</span>
+        </div>
+        <h2>
+          {% if product.status != "deleted" %}
+            <a href="{{ product.get_absolute_url }}">{{ product.title }}</a>
+          {% else %}
+            {{ product.title }}
+          {% endif %}
+        </h2>
+        <p class="card-price">{{ product.price|intcomma }}P</p>
+        <p class="muted">{{ product.get_moderation_status_display }}</p>
+        {% if product.status == "active" and product.moderation_status == "visible" %}
+          <a class="button" href="{% url 'product_update' product.public_id %}">수정</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p>등록한 상품이 없습니다.</p>
+  {% endfor %}
+</section>
+
+{% if page_obj.has_other_pages %}
+  <nav class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="{% querystring page=page_obj.previous_page_number %}">이전</a>
+    {% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="{% querystring page=page_obj.next_page_number %}">다음</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

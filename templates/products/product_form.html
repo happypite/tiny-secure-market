@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "create" %}상품 등록{% else %}상품 수정{% endif %} - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SELL</span>
+    <h1>{% if mode == "create" %}상품 등록{% else %}상품 수정{% endif %}</h1>
+    <p>구매자가 상품 상태를 정확하게 판단할 수 있도록 솔직하고 자세하게 작성해 주세요.</p>
+  </div>
+</section>
+
+<section class="panel form-panel">
+  <form method="post" enctype="multipart/form-data" class="market-form">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="form-alert" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="form-grid two-columns">
+      <div class="field-group field-span-2">
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+        {{ form.title }}
+        {% for error in form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="field-help">구매자가 한눈에 알아볼 수 있는 상품명을 입력하세요.</p>
+      </div>
+
+      <div class="field-group field-span-2">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+        {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="field-help">긴 설명은 입력창 너비에 맞춰 자동으로 줄바꿈됩니다. 최대 2,000자입니다.</p>
+      </div>
+
+      <div class="field-group">
+        <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+        {{ form.category }}
+        {% for error in form.category.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <div class="field-group">
+        <label for="{{ form.price.id_for_label }}">{{ form.price.label }}</label>
+        <div class="input-with-suffix">
+          {{ form.price }}
+          <span>P</span>
+        </div>
+        {% for error in form.price.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="field-help">0P 이상 100,000,000P 이하</p>
+      </div>
+    </div>
+
+    {% if mode == "update" and product.images.exists %}
+      <div class="field-group existing-images-section">
+        <div class="section-title-row">
+          <div>
+            <h2>현재 등록된 이미지</h2>
+            <p class="field-help">상품을 수정해도 아래 이미지는 그대로 유지됩니다. 새 파일을 선택하면 기존 이미지 뒤에 추가됩니다.</p>
+          </div>
+          <span class="count-badge">{{ product.images.count }} / 5</span>
+        </div>
+        <div class="existing-image-grid">
+          {% for image in product.images.all %}
+            <figure class="existing-image-card">
+              <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }} 기존 이미지 {{ forloop.counter }}">
+              <figcaption>이미지 {{ forloop.counter }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="field-group upload-zone">
+      <label for="id_images">{% if mode == "update" %}이미지 추가{% else %}상품 이미지{% endif %}</label>
+      <input id="id_images" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="field-help">JPEG, PNG, WEBP · 상품당 최대 5장 · 파일당 3MB 이하</p>
+    </div>
+
+    <div class="form-actions">
+      <a class="button secondary" href="{% if product %}{{ product.get_absolute_url }}{% else %}{% url 'product_list' %}{% endif %}">취소</a>
+      <button type="submit">{% if mode == "create" %}상품 등록{% else %}변경 내용 저장{% endif %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
