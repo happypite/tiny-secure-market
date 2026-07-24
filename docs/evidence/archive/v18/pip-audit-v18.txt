@@ -1,0 +1,9 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Project Version: v18
+Executed At: 2026-07-24 01:36:20 UTC+09:00
+Python Version: Python 3.13.2
+Django Version: 5.2.16
+Command: C:\Users\dltjd\Documents\New project\tiny-secure-market\.venv\Scripts\pip-audit.exe -r requirements.txt --progress-spinner off --timeout 10
+Exit Code: 0
+
+No known vulnerabilities found

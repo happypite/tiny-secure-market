@@ -1,0 +1,71 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Project Version: v18
+Executed At: 2026-07-24 01:36:41 UTC+09:00
+Python Version: Python 3.13.2
+Django Version: 5.2.16
+Command: docker compose build web
+Exit Code: 0
+
+ Image tiny-secure-market-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 657B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 185B done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91
+#6 resolve docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 474.96kB 0.1s done
+#7 DONE 0.1s
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/7] COPY requirements.txt /app/
+#10 CACHED
+
+#11 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [6/7] COPY . /app/
+#12 DONE 0.1s
+
+#13 [7/7] RUN useradd --create-home --shell /bin/bash appuser     && mkdir -p /app/media /app/staticfiles     && chown -R appuser:appuser /app
+#13 DONE 0.7s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:3a80ab6730fe9189ab77dc8325869e55db0fe88b90240729f5ac19c56e3bf242 0.0s done
+#14 exporting config sha256:a44433254c0372da7feefd096d866cbbd80699ac4be9eaf0c401d1de2f177219 0.0s done
+#14 exporting attestation manifest sha256:ae1d93ed6668113e62d1ebee4b896b8f8bc29c244a027fc2b1613b1e79253a20 0.0s done
+#14 exporting manifest list sha256:63a368ebe592e4c835ebd3015b85328b25e7e3f19776ba6e15076dd65cea6caa 0.0s done
+#14 naming to docker.io/library/tiny-secure-market-web:latest done
+#14 unpacking to docker.io/library/tiny-secure-market-web:latest
+#14 unpacking to docker.io/library/tiny-secure-market-web:latest 0.2s done
+#14 DONE 0.5s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.2s
+ Image tiny-secure-market-web Built

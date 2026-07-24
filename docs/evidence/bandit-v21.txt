@@ -1,0 +1,38 @@
+﻿Project Version: v21
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 11:01:49 KST
+Command: .\.venv\Scripts\python.exe -m bandit -r apps config -x "*/tests.py"
+
+Working... ---------------------------------------- 100% 0:00:00
+Run started:2026-07-24 02:01:50.660837+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 5183
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+[stderr]
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.2
+
+Exit Code: 0

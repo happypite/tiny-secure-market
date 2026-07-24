@@ -1,0 +1,71 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Executed At: 2026-07-23 23:36:16 +0900
+Python Version: 3.13.2
+Django Version: 5.2.16
+PostgreSQL Version: postgres (PostgreSQL) 16.14
+Redis Version: Redis server v=7.4.9 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=b4acab9aea09546d
+Command: docker compose run --rm web python manage.py migrate --noinput && docker compose run --rm web python manage.py verify_wallet_ledger
+$ docker compose run --rm web python manage.py migrate --noinput
+ Container tiny-secure-market-redis-1 Running
+ Container tiny-secure-market-db-1 Running
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-8cdde9ff2985 Creating
+ Container tiny-secure-market-web-run-8cdde9ff2985 Created
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, contenttypes, core, messaging, moderation, products, sessions, wallets
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_alter_user_options_and_more... OK
+  Applying accounts.0003_user_user_status_matches_is_active... OK
+  Applying accounts.0004_alter_user_managers_user_session_version... OK
+  Applying accounts.0005_alter_user_options... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying core.0001_initial... OK
+  Applying products.0001_initial... OK
+  Applying messaging.0001_initial... OK
+  Applying products.0002_remove_product_products_pr_status_36c7aa_idx_and_more... OK
+  Applying moderation.0001_initial... OK
+  Applying moderation.0002_report_processed_at_report_processed_by_and_more... OK
+  Applying moderation.0003_alter_report_reporter_alter_report_target_message_and_more... OK
+  Applying moderation.0004_remove_report_unique_reporter_target_user_and_more... OK
+  Applying moderation.0005_reportaction... OK
+  Applying moderation.0006_report_resolution_summary_and_more... OK
+  Applying products.0003_productimage_public_id... OK
+  Applying products.0004_alter_product_options... OK
+  Applying sessions.0001_initial... OK
+  Applying wallets.0001_initial... OK
+  Applying wallets.0002_remove_transfer_positive_transfer_amount_and_more... OK
+  Applying wallets.0003_alter_transfer_status... OK
+  Applying wallets.0004_transfer_receiver_balance_after_and_more... OK
+  Applying wallets.0005_remove_walletadjustment_valid_wallet_adjustment_amount_and_more... OK
+  Applying wallets.0006_nullable_transfer_snapshots_and_adjustment_guards... OK
+
+$ docker compose run --rm web python manage.py verify_wallet_ledger
+ Container tiny-secure-market-redis-1 Running
+ Container tiny-secure-market-db-1 Running
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-2eab2209bf2e Creating
+ Container tiny-secure-market-web-run-2eab2209bf2e Created
+Wallet ledger verification passed.

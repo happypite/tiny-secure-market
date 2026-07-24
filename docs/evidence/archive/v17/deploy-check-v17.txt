@@ -1,0 +1,8 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Executed At: 2026-07-23 23:34:17 +0900
+Python Version: 3.13.2
+Django Version: 5.2.16
+PostgreSQL Version: configured postgres backend; connection not required for Django deploy check
+Redis Version: redis://127.0.0.1:6379/0 configured; connection not required for Django deploy check
+Command: C:\Users\dltjd\Documents\New project\tiny-secure-market\.venv\Scripts\python.exe manage.py check --deploy --settings=config.settings.production
+System check identified no issues (2 silenced).

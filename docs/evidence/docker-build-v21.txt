@@ -1,0 +1,72 @@
+﻿Project Version: v21
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 11:03:15 KST
+Command: docker compose build web
+
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 185B 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [1/7] FROM docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91
+#7 resolve docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91 0.0s done
+#7 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 278.95kB 0.3s done
+#6 DONE 0.3s
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/7] COPY requirements.txt /app/
+#10 CACHED
+
+#11 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [6/7] COPY . /app/
+#12 DONE 0.0s
+
+#13 [7/7] RUN useradd --create-home --shell /bin/bash appuser     && mkdir -p /app/media /app/staticfiles     && chown -R appuser:appuser /app/media /app/staticfiles     && chmod -R go-w /app
+#13 DONE 0.7s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:11b86aae4a28f63a7c4ad2b57099b6829c73479bc33da5c2192f2db4190759a8 0.0s done
+#14 exporting config sha256:76caab9bb05691cf2dcc04030d8c11b9453ead4930ff6f093e92584f230ada00 0.0s done
+#14 exporting attestation manifest sha256:aebdcd276b8860c9cf24db36e8633e74335dd82ced420ecadd809f8074cee83e 0.0s done
+#14 exporting manifest list sha256:7cbf352ae6c97011d8bbe7642fb860153b93513da45d4fabcb783bde9469c4b7 0.0s done
+#14 naming to docker.io/library/tiny-secure-market-web:latest
+#14 naming to docker.io/library/tiny-secure-market-web:latest done
+#14 unpacking to docker.io/library/tiny-secure-market-web:latest 0.1s done
+#14 DONE 0.3s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.2s
+
+[stderr]
+ Image tiny-secure-market-web Building
+ Image tiny-secure-market-web Built
+
+Exit Code: 0

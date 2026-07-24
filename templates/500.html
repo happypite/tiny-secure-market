@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}서버 오류 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow error-page">
+  <span class="eyebrow">SERVER ERROR</span>
+  <h1>일시적인 문제가 발생했습니다.</h1>
+  <p class="muted">요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+  <div class="form-actions">
+    <a class="button" href="{% url 'product_list' %}">상품 목록</a>
+  </div>
+</section>
+{% endblock %}

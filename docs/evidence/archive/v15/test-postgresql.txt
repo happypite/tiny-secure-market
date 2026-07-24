@@ -1,0 +1,29 @@
+ Network tiny-secure-market-v15-test_default Creating
+ Network tiny-secure-market-v15-test_default Created
+ Volume tiny-secure-market-v15-test_media_data Creating
+ Volume tiny-secure-market-v15-test_media_data Created
+ Volume tiny-secure-market-v15-test_postgres_data Creating
+ Volume tiny-secure-market-v15-test_postgres_data Created
+ Container tiny-secure-market-v15-test-redis-1 Creating
+ Container tiny-secure-market-v15-test-db-1 Creating
+ Container tiny-secure-market-v15-test-redis-1 Created
+ Container tiny-secure-market-v15-test-db-1 Created
+ Container tiny-secure-market-v15-test-redis-1 Starting
+ Container tiny-secure-market-v15-test-db-1 Starting
+ Container tiny-secure-market-v15-test-redis-1 Started
+ Container tiny-secure-market-v15-test-db-1 Started
+ Container tiny-secure-market-v15-test-redis-1 Waiting
+ Container tiny-secure-market-v15-test-db-1 Waiting
+ Container tiny-secure-market-v15-test-redis-1 Healthy
+ Container tiny-secure-market-v15-test-db-1 Healthy
+ Container tiny-secure-market-v15-test-web-run-2a921ac59096 Creating
+ Container tiny-secure-market-v15-test-web-run-2a921ac59096 Created
+Found 130 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+......................................................................................................ss.....................s....
+----------------------------------------------------------------------
+Ran 130 tests in 16.506s
+
+OK (skipped=3)
+Destroying test database for alias 'default'...

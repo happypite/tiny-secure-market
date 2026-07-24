@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tiny_market_test
+          POSTGRES_USER: tiny_market
+          POSTGRES_PASSWORD: ci-postgres-password-20260723-strong
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DB_ENGINE: postgres
+      POSTGRES_DB: tiny_market_test
+      POSTGRES_USER: tiny_market
+      POSTGRES_PASSWORD: ci-postgres-password-20260723-strong
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+      DJANGO_SECRET_KEY: ci-only-secret-key-with-enough-length-for-deploy-checks
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Django system check
+        run: python manage.py check
+      - name: Check migrations
+        run: python manage.py makemigrations --check --dry-run
+      - name: Run tests
+        run: python manage.py test
+      - name: Django deploy check
+        run: python manage.py check --deploy --settings=config.settings.production
+      - name: Bandit
+        run: bandit -r apps config -x "*/tests.py"
+      - name: pip-audit
+        run: pip-audit -r requirements.txt
+
+  sqlite-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DB_ENGINE: sqlite
+      DJANGO_SECRET_KEY: ci-only-secret-key-with-enough-length-for-sqlite-checks
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Django system check
+        run: python manage.py check
+      - name: Check migrations
+        run: python manage.py makemigrations --check --dry-run
+      - name: Run tests
+        run: python manage.py test
+
+  docker-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build .

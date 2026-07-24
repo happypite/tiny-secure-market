@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}요청이 너무 많음 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow error-page">
+  <span class="eyebrow">RATE LIMIT</span>
+  <h1>요청이 너무 많습니다.</h1>
+  <p class="muted">약 {{ retry_after }}초 후 다시 시도해 주세요. 반복 요청은 계정과 서비스를 보호하기 위해 제한됩니다.</p>
+  <div class="form-actions">
+    <a class="button" href="{% url 'product_list' %}">상품 목록</a>
+  </div>
+</section>
+{% endblock %}

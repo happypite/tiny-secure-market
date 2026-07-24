@@ -1,0 +1,59 @@
+ Image tiny-secure-market-v15-test-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 601B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 657B done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 185B 0.0s done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91
+#6 resolve docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 136.28kB 0.1s done
+#7 DONE 0.1s
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/7] COPY requirements.txt /app/
+#10 CACHED
+
+#11 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [6/7] COPY . /app/
+#12 DONE 0.0s
+
+#13 [7/7] RUN useradd --create-home --shell /bin/bash appuser     && mkdir -p /app/media /app/staticfiles     && chown -R appuser:appuser /app
+#13 DONE 0.4s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:00245c8b02726ce9603f4c78b6020f3cca01ae58afdf16b7fd03a65f8b013014 done
+#14 exporting config sha256:331a8b6a913644fca6bdfa48b3200aae93654d2af7a4cc6ed430445be6728f76 done
+#14 exporting attestation manifest sha256:1567153d5e963f0b76862ab256826b1d1996e4aadb5144cd837adbfdd4723324
+#14 exporting attestation manifest sha256:1567153d5e963f0b76862ab256826b1d1996e4aadb5144cd837adbfdd4723324 0.0s done
+#14 exporting manifest list sha256:1db07adb9ee4af8e53e6e7ae7087db136949668400baff61c0ab07063d4df729 done
+#14 naming to docker.io/library/tiny-secure-market-v15-test-web:latest done
+#14 unpacking to docker.io/library/tiny-secure-market-v15-test-web:latest 0.1s done
+#14 DONE 0.2s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image tiny-secure-market-v15-test-web Built

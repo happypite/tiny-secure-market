@@ -1,0 +1,8 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Executed At: 2026-07-23 23:34:16 +0900
+Python Version: 3.13.2
+Django Version: 5.2.16
+PostgreSQL Version: not used
+Redis Version: not used
+Command: C:\Users\dltjd\Documents\New project\tiny-secure-market\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+No changes detected

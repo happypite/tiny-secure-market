@@ -1,0 +1,17 @@
+﻿Project Version: v20
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 04:01:24 KST
+Command: docker compose run --rm web python manage.py verify_wallet_ledger
+
+ Container tiny-secure-market-redis-1 Running
+ Container tiny-secure-market-db-1 Running
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-54f4acd6d7ae Creating
+ Container tiny-secure-market-web-run-54f4acd6d7ae Created
+Wallet ledger verification passed.
+
+Exit Code: 0

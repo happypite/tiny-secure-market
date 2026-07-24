@@ -1,0 +1,19 @@
+﻿Project Version: v21
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 11:04:00 KST
+Command: docker compose run --rm web sh -c "test ! -w /app/manage.py && test ! -w /app/apps/accounts/services.py && test -w /app/media && test -w /app/staticfiles && echo Docker permission check passed"
+
+Docker permission check passed
+
+[stderr]
+ Container tiny-secure-market-db-1 Running
+ Container tiny-secure-market-redis-1 Running
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-web-run-08794f84eb1c Creating
+ Container tiny-secure-market-web-run-08794f84eb1c Created
+
+Exit Code: 0

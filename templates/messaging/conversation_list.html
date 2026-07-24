@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}메시지 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">MESSAGES</span>
+    <h1>메시지</h1>
+    <p>상품과 판매자를 확인한 뒤 플랫폼 내부 대화를 시작하세요.</p>
+  </div>
+</section>
+
+<section class="panel conversation-start-panel">
+  <div class="section-title-row">
+    <div>
+      <h2>새 대화 시작</h2>
+    <p class="muted">상품 검색 후 거래할 상품과 판매자를 확인할 수 있습니다.</p>
+    </div>
+    <a class="button secondary" href="{% url 'product_list' %}">상품 목록 보기</a>
+  </div>
+  <form method="get" class="search-form compact-search" aria-label="대화할 상품 검색">
+    <div class="search-control">
+      <label class="sr-only" for="conversation-product-search">상품 검색</label>
+      <input id="conversation-product-search" type="search" name="product_query" value="{{ product_query }}" maxlength="100" placeholder="상품명 검색">
+    </div>
+    <div class="search-actions">
+      <button type="submit">상품 찾기</button>
+      {% if product_query %}<a class="button secondary" href="{% url 'conversation_list' %}">초기화</a>{% endif %}
+    </div>
+  </form>
+
+  {% if start_form.non_field_errors %}
+    <div class="form-alert" role="alert">
+      {% for error in start_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+
+  {% if can_start_conversation %}
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      <div class="field-group">
+        <span class="field-label">대화할 상품 선택</span>
+        {% for error in start_form.product.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <div class="product-choice-grid">
+          {% for product in available_products %}
+            <label class="product-choice-card">
+              <input
+                type="radio"
+                name="product"
+                value="{{ product.pk }}"
+                {% if selected_product == product.pk|stringformat:"s" %}checked{% endif %}
+                required
+              >
+              <span class="choice-image">
+                {% with image=product.prefetched_images.0 %}
+                  {% if image %}
+                    <img src="{% url 'product_image' image.public_id %}" alt="{{ product.title }}" loading="lazy">
+                  {% else %}
+                    <span class="image-placeholder">이미지 없음</span>
+                  {% endif %}
+                {% endwith %}
+              </span>
+              <span class="choice-content">
+                <span class="category-chip">{{ product.get_category_display }}</span>
+                <strong>{{ product.title }}</strong>
+                <span class="card-price small-price">{{ product.price|intcomma }}P</span>
+                {% if product.existing_conversation_public_id %}
+                  <span class="status-badge success-soft">기존 대화 계속하기</span>
+                {% else %}
+                  <span class="status-badge">새 대화 시작</span>
+                {% endif %}
+                <span class="seller-inline">
+                  <span class="avatar small">{{ product.seller.username|first|upper }}</span>
+                  <span>
+                    <span class="meta-label">판매자</span>
+                    <span>{{ product.seller.username }}</span>
+                  </span>
+                </span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% if available_products.has_other_pages %}
+        <nav class="pagination" aria-label="대화 상품 검색 결과 페이지">
+          {% if available_products.has_previous %}<a href="{% querystring product_page=available_products.previous_page_number %}">이전</a>{% endif %}
+          <span>{{ available_products.number }} / {{ available_products.paginator.num_pages }}</span>
+          {% if available_products.has_next %}<a href="{% querystring product_page=available_products.next_page_number %}">다음</a>{% endif %}
+        </nav>
+      {% endif %}
+
+      <div class="field-group">
+        <label for="{{ start_form.body.id_for_label }}">첫 메시지</label>
+        {{ start_form.body }}
+        {% for error in start_form.body.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="field-help">개인정보나 외부 메신저 계정은 신중하게 공유하세요.</p>
+      </div>
+      <button type="submit">선택한 판매자에게 메시지 보내기</button>
+    </form>
+  {% else %}
+    <div class="empty-state">
+      {% if product_query %}
+        <h3>검색 조건과 일치하는 상품이 없습니다.</h3>
+        <p>검색어를 줄이거나 상품 목록에서 원하는 상품을 찾아 대화를 시작해 보세요.</p>
+      {% else %}
+        <h3>대화를 시작할 수 있는 상품이 없습니다.</h3>
+        <p>다른 플랫폼 사용자가 등록한 공개 상품이 생기면 여기에서 선택할 수 있습니다.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<section class="panel conversation-list-panel">
+  <div class="section-title-row">
+    <div>
+      <h2>내 대화</h2>
+      <p class="muted">내가 구매자 또는 판매자로 참여한 대화입니다.</p>
+    </div>
+  </div>
+  <div class="conversation-list">
+    {% for conversation in my_conversations %}
+      <a class="conversation-card" href="{% url 'conversation_detail' conversation.public_id %}">
+        <span class="conversation-product-image">
+          {% with image=conversation.product.prefetched_images.0 %}
+            {% if image %}
+              <img src="{% url 'product_image' image.public_id %}" alt="{{ conversation.product.title }}" loading="lazy">
+            {% else %}
+              <span class="image-placeholder">이미지 없음</span>
+            {% endif %}
+          {% endwith %}
+        </span>
+        <span class="conversation-main">
+          <span class="meta-label">거래 상품</span>
+          <strong>{{ conversation.product.title }}</strong>
+          <span class="conversation-price">{{ conversation.product.price|intcomma }}P</span>
+        </span>
+        <span class="conversation-user">
+          {% if conversation.counterpart %}
+            <span class="avatar">{{ conversation.counterpart.username|first|upper }}</span>
+            <span>
+              <span class="meta-label">대화 상대</span>
+              <strong>{{ conversation.counterpart.username }}</strong>
+              <span>플랫폼 사용자</span>
+            </span>
+          {% else %}
+            <span>
+              <span class="meta-label">신고 조사 대화</span>
+              <strong>{{ conversation.buyer.username }} ↔ {{ conversation.seller.username }}</strong>
+            </span>
+          {% endif %}
+        </span>
+        <span class="conversation-arrow" aria-hidden="true">›</span>
+      </a>
+    {% empty %}
+      <div class="empty-state">
+        <h3>진행 중인 대화가 없습니다.</h3>
+        <p>상품을 선택해 판매자에게 첫 메시지를 보내보세요.</p>
+      </div>
+    {% endfor %}
+  </div>
+  {% if my_conversations.has_other_pages %}
+    <nav class="pagination" aria-label="대화 페이지">
+      {% if my_conversations.has_previous %}<a href="{% querystring my_page=my_conversations.previous_page_number %}">이전</a>{% endif %}
+      <span>{{ my_conversations.number }} / {{ my_conversations.paginator.num_pages }}</span>
+      {% if my_conversations.has_next %}<a href="{% querystring my_page=my_conversations.next_page_number %}">다음</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+
+{% if can_review_conversation_list %}
+<section class="panel conversation-list-panel review-conversation-panel">
+  <div class="section-title-row">
+    <div>
+      <h2>신고 조사</h2>
+      <p class="muted">진행 중인 메시지 신고가 연결된 타인 대화입니다. 열람 기록은 감사 로그에 남습니다.</p>
+    </div>
+  </div>
+  <div class="conversation-list">
+    {% for conversation in review_conversations %}
+      <a class="conversation-card investigation" href="{% url 'conversation_detail' conversation.public_id %}">
+        <span class="conversation-product-image">
+          {% with image=conversation.product.prefetched_images.0 %}
+            {% if image %}
+              <img src="{% url 'product_image' image.public_id %}" alt="{{ conversation.product.title }}" loading="lazy">
+            {% else %}
+              <span class="image-placeholder">이미지 없음</span>
+            {% endif %}
+          {% endwith %}
+        </span>
+        <span class="conversation-main">
+          <span class="meta-label">조사 대상 상품</span>
+          <strong>{{ conversation.product.title }}</strong>
+          <span class="conversation-price">{{ conversation.product.price|intcomma }}P</span>
+        </span>
+        <span class="conversation-user">
+          <span>
+            <span class="meta-label">관리자 조사 모드</span>
+            <strong>{{ conversation.buyer.username }} ↔ {{ conversation.seller.username }}</strong>
+            <span>메시지 전송 불가 · 열람 감사 기록</span>
+          </span>
+        </span>
+        <span class="conversation-arrow" aria-hidden="true">›</span>
+      </a>
+    {% empty %}
+      <div class="empty-state">
+        <h3>조사할 신고 대화가 없습니다.</h3>
+        <p>접수 또는 검토 중인 메시지 신고가 있으면 이곳에 표시됩니다.</p>
+      </div>
+    {% endfor %}
+  </div>
+  {% if review_conversations.has_other_pages %}
+    <nav class="pagination" aria-label="신고 조사 대화 페이지">
+      {% if review_conversations.has_previous %}<a href="{% querystring review_page=review_conversations.previous_page_number %}">이전</a>{% endif %}
+      <span>{{ review_conversations.number }} / {{ review_conversations.paginator.num_pages }}</span>
+      {% if review_conversations.has_next %}<a href="{% querystring review_page=review_conversations.next_page_number %}">다음</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

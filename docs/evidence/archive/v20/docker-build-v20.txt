@@ -1,0 +1,67 @@
+﻿Project Version: v20
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 04:00:40 KST
+Command: docker compose build web
+
+ Image tiny-secure-market-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 657B 0.0s done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 1.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 185B done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91
+#6 resolve docker.io/library/python:3.13-slim@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 278.06kB 0.1s done
+#7 DONE 0.1s
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/7] COPY requirements.txt /app/
+#10 CACHED
+
+#11 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [6/7] COPY . /app/
+#12 DONE 0.0s
+
+#13 [7/7] RUN useradd --create-home --shell /bin/bash appuser     && mkdir -p /app/media /app/staticfiles     && chown -R appuser:appuser /app
+#13 DONE 0.9s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:390e6d423979dd46058e8acbc02765e273eec093eaf3f296602dcb22cd2b662d 0.0s done
+#14 exporting config sha256:53bb093a35205191ab7bddc6cbb1310ba7d523dbb46681cc129712b2e562c68c 0.0s done
+#14 exporting attestation manifest sha256:ab696cbc16219b3febb60f4b678c3ce543858a1fa358696fc08fcec2c8761d15 0.0s done
+#14 exporting manifest list sha256:668cd8349196c06dc871143c6493753b604c9bb53dbcb45c84ce18f6acddef28 0.0s done
+#14 naming to docker.io/library/tiny-secure-market-web:latest done
+#14 unpacking to docker.io/library/tiny-secure-market-web:latest 0.1s done
+#14 DONE 0.3s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image tiny-secure-market-web Built
+
+Exit Code: 0

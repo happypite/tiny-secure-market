@@ -1,0 +1,11 @@
+﻿Project Version: v21
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 11:01:50 KST
+Command: .\.venv\Scripts\python.exe -m pip_audit -r requirements.txt --progress-spinner off --timeout 10
+
+
+[stderr]
+No known vulnerabilities found
+
+Exit Code: 0

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}계정 정지 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="panel narrow moderation-confirm-card">
+  <span class="eyebrow danger-text">ADMIN MODERATION</span>
+  <h1>계정 정지</h1>
+  <div class="seller-card">
+    <span class="avatar">{{ target_user.username|first|upper }}</span>
+    <div>
+      <span class="meta-label">대상 사용자</span>
+      <strong class="seller-name">{{ target_user.username }}</strong>
+      <p>정지하면 기존 세션이 폐기되고 등록된 공개 상품이 관리자 숨김 상태로 변경됩니다.</p>
+    </div>
+  </div>
+  <form method="post" class="market-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="form-alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    {% endif %}
+    <div class="field-group">
+      <span class="field-label">{{ form.source_report.label }}</span>
+      <div class="report-choice-grid">
+        {% for report in source_reports %}
+          <label class="report-choice-card">
+            <input
+              type="radio"
+              name="source_report"
+              value="{{ report.pk }}"
+              {% if selected_source_report == report.pk|stringformat:"s" %}checked{% endif %}
+              required
+            >
+            <span class="report-choice-body">
+              <span class="badge-row">
+                <span class="status-badge">#{{ report.id }}</span>
+                <span class="status-badge">{{ report.get_reason_display }}</span>
+                <span class="status-badge">{{ report.get_status_display }}</span>
+              </span>
+              <strong>
+                {% if report.target_product_id %}
+                  상품 신고 · {{ report.target_product.title }}
+                {% elif report.target_message_id %}
+                  메시지 신고 · {{ report.target_message.sender.username }}의 메시지
+                {% else %}
+                  사용자 신고 · {{ report.target_user.username }}
+                {% endif %}
+              </strong>
+              <span class="muted">신고자: {{ report.reporter.username }} · 접수: {{ report.created_at|date:"Y-m-d H:i" }}</span>
+              {% if report.detail %}
+                <span class="report-choice-detail">{{ report.detail|truncatechars:120 }}</span>
+              {% else %}
+                <span class="report-choice-detail muted">상세 내용 없음</span>
+              {% endif %}
+              {% if perms.moderation.view_report %}
+                <a class="inline-link" href="{% url 'admin:moderation_report_change' report.pk %}" target="_blank" rel="noopener">신고 상세 보기</a>
+              {% endif %}
+            </span>
+          </label>
+        {% endfor %}
+      </div>
+      <p class="field-help">선택한 신고 1건만 계정 정지의 근거 신고로 처리 완료됩니다. 다른 진행 중 신고는 별도로 남습니다.</p>
+      {% for error in form.source_report.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field-group">
+      <label for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>
+      {{ form.reason }}
+      {% for error in form.reason.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-actions">
+      <a class="button secondary" href="{% url 'public_profile' target_user.public_id %}">취소</a>
+      <button class="danger" type="submit">계정 정지</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

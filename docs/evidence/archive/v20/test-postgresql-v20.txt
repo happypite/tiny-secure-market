@@ -1,0 +1,222 @@
+﻿Project Version: v20
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Working Tree: uncommitted changes present
+Executed At: 2026-07-24 04:00:45 KST
+Command: docker compose run --rm web python manage.py test --noinput
+
+ Network tiny-secure-market_default Creating
+ Network tiny-secure-market_default Created
+ Container tiny-secure-market-db-1 Creating
+ Container tiny-secure-market-redis-1 Creating
+ Container tiny-secure-market-db-1 Created
+ Container tiny-secure-market-redis-1 Created
+ Container tiny-secure-market-db-1 Starting
+ Container tiny-secure-market-redis-1 Starting
+ Container tiny-secure-market-redis-1 Started
+ Container tiny-secure-market-db-1 Started
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-7f2c9369d2d1 Creating
+ Container tiny-secure-market-web-run-7f2c9369d2d1 Created
+Found 156 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.WARNING 2026-07-24 04:00:59,689 django.request Too Many Requests: /admin/login/
+..WARNING 2026-07-24 04:01:00,299 django.request Too Many Requests: /admin/login/
+....WARNING 2026-07-24 04:01:00,739 django.request Too Many Requests: /accounts/login/
+.WARNING 2026-07-24 04:01:01,258 django.request Too Many Requests: /accounts/login/
+.WARNING 2026-07-24 04:01:02,633 django.request Too Many Requests: /accounts/login/
+......WARNING 2026-07-24 04:01:03,224 django.request Not Found: /accounts/users/51b6ed05-4f2d-4b1f-bd60-a75fa7e65ab7/
+....WARNING 2026-07-24 04:01:03,333 django.request Too Many Requests: /accounts/signup/
+.WARNING 2026-07-24 04:01:03,890 django.request Too Many Requests: /accounts/login/
+.............WARNING 2026-07-24 04:01:06,520 django.request Too Many Requests: /messages/
+.WARNING 2026-07-24 04:01:06,764 django.request Not Found: /messages/9a6500c8-70a9-4dcb-a920-de35ca458cd4/
+.......WARNING 2026-07-24 04:01:08,049 django.request Not Found: /messages/9b0549e1-fa73-4c62-bd44-1dee21594867/
+..WARNING 2026-07-24 04:01:08,338 django.request Method Not Allowed (GET): /messages/start/e1f49ebe-7831-480a-aa05-3f0c0cc3fbc2/
+WARNING 2026-07-24 04:01:08,350 django.security.csrf Forbidden (CSRF cookie not set.): /messages/start/e1f49ebe-7831-480a-aa05-3f0c0cc3fbc2/
+....ERROR 2026-07-24 04:01:08,968 django.request Internal Server Error: /moderation/moderator/users/62c57b9a-02df-471c-a3b0-1497a4ed9c67/block/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 64, in moderator_block_user
+    target_user, changed = suspend_platform_user(
+                           ~~~~~~~~~~~~~~~~~~~~~^
+        target_user_id=target_user.pk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        source_report_id=form.cleaned_data["source_report"].pk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/app/apps/accounts/services.py", line 101, in suspend_platform_user
+    audit_event(
+    ~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<12 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: audit failed
+..........WARNING 2026-07-24 04:01:10,016 django.request Not Found: /moderation/block/13ab5146-bf7a-4331-8415-4269c14f39cb/
+..WARNING 2026-07-24 04:01:10,258 django.request Forbidden (Permission denied): /moderation/moderator/users/90c4613d-8834-4b52-9393-cfde383d0d1a/block/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 57, in moderator_block_user
+    raise PermissionDenied("진행 중인 신고가 있는 사용자만 관리자 제재 화면에서 정지할 수 있습니다.")
+django.core.exceptions.PermissionDenied: 진행 중인 신고가 있는 사용자만 관리자 제재 화면에서 정지할 수 있습니다.
+.WARNING 2026-07-24 04:01:10,405 django.request Forbidden (Permission denied): /moderation/moderator/users/ec5defc6-658f-4ecd-ba4c-fb9df787b961/block/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 52, in moderator_block_user
+    raise PermissionDenied("사용자를 정지할 관리자 권한이 없습니다.")
+django.core.exceptions.PermissionDenied: 사용자를 정지할 관리자 권한이 없습니다.
+WARNING 2026-07-24 04:01:10,415 django.request Forbidden (Permission denied): /moderation/moderator/users/ec5defc6-658f-4ecd-ba4c-fb9df787b961/block/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 52, in moderator_block_user
+    raise PermissionDenied("사용자를 정지할 관리자 권한이 없습니다.")
+django.core.exceptions.PermissionDenied: 사용자를 정지할 관리자 권한이 없습니다.
+.WARNING 2026-07-24 04:01:10,621 django.request Not Found: /moderation/moderator/users/028406e5-ab4f-45bf-b141-4b90e09fba4d/block/
+WARNING 2026-07-24 04:01:10,629 django.request Not Found: /moderation/moderator/users/028406e5-ab4f-45bf-b141-4b90e09fba4d/block/
+..WARNING 2026-07-24 04:01:10,805 django.request Not Found: /moderation/blocks/
+...........ERROR 2026-07-24 04:01:12,033 django.request Internal Server Error: /moderation/report/product/8b349d33-2bbe-46e5-8291-b1ad1935c728/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 229, in report_product
+    return _report_view(request, target_product=product)
+  File "/app/apps/moderation/views.py", line 154, in _report_view
+    audit_event(request, "moderation.report", target=str(report.id), metadata={"reason": report.reason})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: audit failed
+...WARNING 2026-07-24 04:01:12,433 django.request Not Found: /moderation/report/message/22ea3fd3-dc15-4121-abdb-c660b022929d/
+.WARNING 2026-07-24 04:01:12,575 django.request Not Found: /moderation/report/message/319e8132-2a4c-4085-ba2c-dbe10d61804c/
+.WARNING 2026-07-24 04:01:12,684 django.request Not Found: /moderation/report/product/7ef24385-4abe-48c3-858b-0d0815b2d8d9/
+.WARNING 2026-07-24 04:01:12,787 django.request Not Found: /moderation/report/product/4a5be7e2-b734-4f07-a1a9-928af2798557/
+.WARNING 2026-07-24 04:01:12,900 django.request Not Found: /moderation/report/user/04d7aabe-6fed-4c0b-8c97-127b72cafd9d/
+.......WARNING 2026-07-24 04:01:13,676 django.request Method Not Allowed (GET): /products/654d469f-81ec-42d3-9048-bc4f6236bbd0/sold/confirm/
+..WARNING 2026-07-24 04:01:13,958 django.request Not Found: /products/3fd91411-bf1d-4ae6-9ddc-b1652ffc2b17/
+..WARNING 2026-07-24 04:01:14,208 django.request Not Found: /products/a0ed4dfb-393a-4082-abf5-7358ec6117d7/edit/
+.WARNING 2026-07-24 04:01:14,304 django.request Forbidden (Permission denied): /products/2ffd4101-9e38-452b-8baf-d0ef607cd0a9/delete/confirm/
+Traceback (most recent call last):
+  File "/app/apps/products/views.py", line 294, in product_delete
+    delete_product(product_id=product.id, seller=request.user, request=request)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/apps/products/services.py", line 125, in delete_product
+    _ensure_product_editable(product)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/app/apps/products/services.py", line 224, in _ensure_product_editable
+    raise ProductStateError("판매 중이고 공개된 상품만 변경할 수 있습니다.")
+apps.products.services.ProductStateError: ['판매 중이고 공개된 상품만 변경할 수 있습니다.']
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/products/views.py", line 296, in product_delete
+    raise PermissionDenied(_error_message(exc))
+django.core.exceptions.PermissionDenied: 판매 중이고 공개된 상품만 변경할 수 있습니다.
+.WARNING 2026-07-24 04:01:14,404 django.request Forbidden (Permission denied): /products/46deb78d-5b9f-448c-bc6d-42b0442275ba/edit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/products/views.py", line 246, in product_update
+    raise PermissionDenied("판매 중이고 공개된 상품만 수정할 수 있습니다.")
+django.core.exceptions.PermissionDenied: 판매 중이고 공개된 상품만 수정할 수 있습니다.
+......WARNING 2026-07-24 04:01:15,300 django.security.csrf Forbidden (CSRF cookie not set.): /products/new/
+....WARNING 2026-07-24 04:01:15,776 django.request Method Not Allowed (POST): /products/images/c1002112-df84-4c69-a029-0d48c9666899/
+.WARNING 2026-07-24 04:01:15,875 django.request Not Found: /media/products/2026/07/protected.jpg
+...WARNING 2026-07-24 04:01:16,599 django.request Too Many Requests: /
+..WARNING 2026-07-24 04:01:17,129 django.request Too Many Requests: /products/07837e87-49e3-45dd-810f-c0d6d7689304/edit/
+.......WARNING 2026-07-24 04:01:17,822 django.request Forbidden (Permission denied): /products/c4292d2b-4d64-4dd0-9f1b-1eb1a5b15752/edit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/products/views.py", line 246, in product_update
+    raise PermissionDenied("판매 중이고 공개된 상품만 수정할 수 있습니다.")
+django.core.exceptions.PermissionDenied: 판매 중이고 공개된 상품만 수정할 수 있습니다.
+.WARNING 2026-07-24 04:01:17,977 django.request Not Found: /products/078782ae-5db8-462f-b5f4-61af7cedddb3/
+...WARNING 2026-07-24 04:01:18,364 django.request Not Found: /products/1627cd97-4fa1-4a7e-9e68-0066e6516feb/
+....ss.......................ERROR 2026-07-24 04:01:22,083 django.request Internal Server Error: /wallet/
+.sWARNING 2026-07-24 04:01:22,470 django.request Too Many Requests: /wallet/transfer/
+....
+----------------------------------------------------------------------
+Ran 156 tests in 24.799s
+OK (skipped=3)
+Destroying test database for alias 'default'...
+
+Exit Code: 0

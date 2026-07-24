@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}로그인 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>다시 만나서 반갑습니다.</h1>
+    <p>등록한 상품과 메시지, 신고 처리 상태, 포인트 내역을 안전하게 확인하세요.</p>
+  </div>
+  <section class="panel auth-card">
+    <h2>로그인</h2>
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <div class="field-group">
+        <label for="{{ form.username.id_for_label }}">사용자명</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="field-group">
+        <label for="{{ form.password.id_for_label }}">비밀번호</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" class="full-width">로그인</button>
+    </form>
+    <p class="auth-switch">아직 계정이 없나요? <a href="{% url 'signup' %}">회원가입</a></p>
+  </section>
+</section>
+{% endblock %}

@@ -1,0 +1,135 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Project Version: v18
+Executed At: 2026-07-24 01:36:41 UTC+09:00
+Python Version: Python 3.13.2
+Django Version: 5.2.16
+Command: docker compose run --rm web python manage.py test --noinput
+Note: Expected warning/error log lines are produced by tests that intentionally exercise 403/404/429/rollback paths; the unittest result is authoritative.
+Exit Code: 0
+
+ Network tiny-secure-market_default Creating
+ Network tiny-secure-market_default Created
+ Container tiny-secure-market-redis-1 Creating
+ Container tiny-secure-market-db-1 Creating
+ Container tiny-secure-market-db-1 Created
+ Container tiny-secure-market-redis-1 Created
+ Container tiny-secure-market-db-1 Starting
+ Container tiny-secure-market-redis-1 Starting
+ Container tiny-secure-market-redis-1 Started
+ Container tiny-secure-market-db-1 Started
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-feda5d757b20 Creating
+ Container tiny-secure-market-web-run-feda5d757b20 Created
+Found 142 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.WARNING 2026-07-24 01:37:01,394 django.request Too Many Requests: /admin/login/
+..WARNING 2026-07-24 01:37:01,983 django.request Too Many Requests: /admin/login/
+....WARNING 2026-07-24 01:37:02,425 django.request Too Many Requests: /accounts/login/
+......WARNING 2026-07-24 01:37:02,997 django.request Not Found: /accounts/users/e480d6f9-25ce-4f7f-8703-732656209ef8/
+....WARNING 2026-07-24 01:37:03,088 django.request Too Many Requests: /accounts/signup/
+.WARNING 2026-07-24 01:37:03,573 django.request Too Many Requests: /accounts/login/
+..............WARNING 2026-07-24 01:37:05,620 django.request Forbidden: /messages/a567ca05-ca82-4e3d-8876-693552c101a8/
+.....WARNING 2026-07-24 01:37:06,584 django.request Not Found: /messages/b6fab1ac-706b-42c7-916a-c1f58dd7f0ec/
+..WARNING 2026-07-24 01:37:06,855 django.request Method Not Allowed (GET): /messages/start/1040911f-a88e-4078-a825-4f7e09db7797/
+WARNING 2026-07-24 01:37:06,866 django.security.csrf Forbidden (CSRF cookie not set.): /messages/start/1040911f-a88e-4078-a825-4f7e09db7797/
+..WARNING 2026-07-24 01:37:07,159 django.request Forbidden: /messages/e9535805-c14b-434c-842c-9304b9e7dcee/
+..ERROR 2026-07-24 01:37:07,458 django.request Internal Server Error: /moderation/moderator/users/5459b11a-92d6-4bce-83f1-4f90085f4f52/block/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 65, in moderator_block_user
+    target_user, changed = suspend_platform_user(
+                           ~~~~~~~~~~~~~~~~~~~~~^
+        target_user_id=target_user.pk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        source_report_id=form.cleaned_data["source_report"].pk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/app/apps/accounts/services.py", line 93, in suspend_platform_user
+    audit_event(
+    ~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<12 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: audit failed
+........WARNING 2026-07-24 01:37:08,304 django.request Not Found: /moderation/block/7f44f43f-b905-4fe4-8032-dbf37c6b2d61/
+..WARNING 2026-07-24 01:37:08,564 django.request Forbidden: /moderation/moderator/users/98aa15c2-6062-4713-b505-bdb60f7feef4/block/
+.WARNING 2026-07-24 01:37:08,702 django.request Forbidden: /moderation/moderator/users/d0f973a1-18df-40d3-af98-7e1c6ec89a47/block/
+WARNING 2026-07-24 01:37:08,710 django.request Forbidden: /moderation/moderator/users/d0f973a1-18df-40d3-af98-7e1c6ec89a47/block/
+.WARNING 2026-07-24 01:37:08,894 django.request Not Found: /moderation/moderator/users/3802744c-5972-47fb-a976-ab5fc0779828/block/
+WARNING 2026-07-24 01:37:08,902 django.request Not Found: /moderation/moderator/users/3802744c-5972-47fb-a976-ab5fc0779828/block/
+..WARNING 2026-07-24 01:37:09,061 django.request Not Found: /moderation/blocks/
+........ERROR 2026-07-24 01:37:09,995 django.request Internal Server Error: /moderation/report/product/a5f3038a-6966-40de-acff-d968645b07d2/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/core/decorators.py", line 13, in wrapper
+    return view_func(request, *args, **kwargs)
+  File "/app/apps/moderation/views.py", line 228, in report_product
+    return _report_view(request, target_product=product)
+  File "/app/apps/moderation/views.py", line 155, in _report_view
+    audit_event(request, "moderation.report", target=str(report.id), metadata={"reason": report.reason})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: audit failed
+....WARNING 2026-07-24 01:37:10,669 django.request Not Found: /moderation/report/message/6605e2cd-1ee9-4745-9ea5-6f8b0cc4c2f8/
+.WARNING 2026-07-24 01:37:10,803 django.request Not Found: /moderation/report/product/0c854215-a1ca-4b5d-8e3a-d3f6a48e1b1c/
+.WARNING 2026-07-24 01:37:10,946 django.request Not Found: /moderation/report/product/8d7f7e02-2df2-4f68-b549-3327dad5142b/
+.......WARNING 2026-07-24 01:37:12,123 django.request Method Not Allowed (GET): /products/02a51830-ba56-4081-beb0-65c2193e7f57/sold/confirm/
+..WARNING 2026-07-24 01:37:12,507 django.request Not Found: /products/9b1a9479-53e3-44fd-b93d-dc127579ccef/
+..WARNING 2026-07-24 01:37:12,812 django.request Not Found: /products/237b93ac-e0bb-4471-ad3c-7b479204c93a/edit/
+.WARNING 2026-07-24 01:37:12,949 django.request Forbidden: /products/fa9eb8c1-4994-4a5e-9fe0-13e5b89fe9ae/delete/confirm/
+.WARNING 2026-07-24 01:37:13,082 django.request Forbidden: /products/b37459f8-a84d-4ebc-8b66-30b87ddeffc5/edit/
+.....WARNING 2026-07-24 01:37:13,865 django.security.csrf Forbidden (CSRF cookie not set.): /products/new/
+...WARNING 2026-07-24 01:37:14,270 django.request Method Not Allowed (POST): /products/images/fa03444e-8bde-4974-a9bc-465ac60d3015/
+.WARNING 2026-07-24 01:37:14,434 django.request Not Found: /media/products/2026/07/protected.jpg
+..WARNING 2026-07-24 01:37:15,142 django.request Too Many Requests: /
+..WARNING 2026-07-24 01:37:15,830 django.request Too Many Requests: /products/046f7c4f-4d58-4e4d-aea4-f8b797ef59af/edit/
+.......WARNING 2026-07-24 01:37:16,874 django.request Forbidden: /products/47b3c8c3-0e6c-43e4-868d-816d73b65849/edit/
+.WARNING 2026-07-24 01:37:17,096 django.request Not Found: /products/732d5a16-d21c-4f75-aea4-dbfaf7898a14/
+...WARNING 2026-07-24 01:37:17,637 django.request Not Found: /products/165ceb15-34fe-4fc0-acf5-9c01a9f91b2a/
+....ss......................ERROR 2026-07-24 01:37:21,352 django.request Internal Server Error: /wallet/
+.sWARNING 2026-07-24 01:37:21,714 django.request Too Many Requests: /wallet/transfer/
+....
+----------------------------------------------------------------------
+Ran 142 tests in 22.076s
+
+OK (skipped=3)
+Destroying test database for alias 'default'...

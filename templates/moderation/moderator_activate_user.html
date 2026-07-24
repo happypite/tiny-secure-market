@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}사용자 활성화 - Tiny Secure Market{% endblock %}
+{% block content %}
+<section class="page-heading compact">
+  <div>
+    <span class="eyebrow">MODERATION</span>
+    <h1>사용자 활성화</h1>
+    <p>{{ target_user.username }} 계정의 활성 제재와 진행 중 신고를 확인한 뒤 해제 사유를 남깁니다.</p>
+  </div>
+</section>
+
+<section class="panel moderation-review">
+  <div class="review-grid">
+    <div>
+      <span class="meta-label">대상 사용자</span>
+      <strong>{{ target_user.username }}</strong>
+      <p class="muted">현재 상태: {{ target_user.get_status_display }}</p>
+    </div>
+    <div>
+      <span class="meta-label">활성 제재</span>
+      <strong>{{ active_sanctions|length }}건</strong>
+      <p class="muted">활성 제재가 정확히 1건이어야 활성화할 수 있습니다.</p>
+    </div>
+    <div>
+      <span class="meta-label">진행 중 신고</span>
+      <strong>{{ active_reports|length }}건</strong>
+      <p class="muted">진행 중 신고가 남아 있으면 활성화가 차단됩니다.</p>
+    </div>
+  </div>
+
+  <div class="moderation-context">
+    <h2>활성 제재 원장</h2>
+    {% for sanction in active_sanctions %}
+      <article class="context-item">
+        <strong>#{{ sanction.id }} · {{ sanction.reason }}</strong>
+        <p>정지 관리자: {{ sanction.actor.username }} · {{ sanction.suspended_at|date:"Y-m-d H:i" }}</p>
+        <p>근거 신고:
+          {% for evidence in sanction.evidences.all %}
+            #{{ evidence.report_id }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            기록 없음
+          {% endfor %}
+        </p>
+      </article>
+    {% empty %}
+      <p class="muted">활성 제재 기록이 없습니다.</p>
+    {% endfor %}
+  </div>
+
+  <div class="moderation-context">
+    <h2>진행 중 신고</h2>
+    {% for report in active_reports %}
+      <article class="context-item">
+        <strong>#{{ report.id }} · {{ report.get_reason_display }} · {{ report.get_status_display }}</strong>
+        <p>신고자: {{ report.reporter.username }} · 접수: {{ report.created_at|date:"Y-m-d H:i" }}</p>
+      </article>
+    {% empty %}
+      <p class="muted">진행 중 신고가 없습니다.</p>
+    {% endfor %}
+  </div>
+
+  <form class="market-form" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="form-alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <div class="field-group">
+      <label for="{{ form.release_reason.id_for_label }}">{{ form.release_reason.label }}</label>
+      {{ form.release_reason }}
+      {% for error in form.release_reason.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-actions">
+      <a class="button secondary" href="{% url 'public_profile' target_user.public_id %}">취소</a>
+      <button class="danger" type="submit">제재 해제</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

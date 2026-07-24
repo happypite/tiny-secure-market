@@ -1,0 +1,17 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Project Version: v18
+Executed At: 2026-07-24 01:36:41 UTC+09:00
+Python Version: Python 3.13.2
+Django Version: 5.2.16
+Command: docker compose run --rm web python manage.py verify_wallet_ledger
+Exit Code: 0
+
+ Container tiny-secure-market-db-1 Running
+ Container tiny-secure-market-redis-1 Running
+ Container tiny-secure-market-db-1 Waiting
+ Container tiny-secure-market-redis-1 Waiting
+ Container tiny-secure-market-db-1 Healthy
+ Container tiny-secure-market-redis-1 Healthy
+ Container tiny-secure-market-web-run-17431f1308ef Creating
+ Container tiny-secure-market-web-run-17431f1308ef Created
+Wallet ledger verification passed.

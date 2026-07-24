@@ -1,0 +1,18 @@
+Git Commit SHA: NO_GIT_HEAD_UNCOMMITTED_WORKSPACE
+Project Version: v18
+Executed At: 2026-07-24 01:36:41 UTC+09:00
+Python Version: Python 3.13.2
+Django Version: 5.2.16
+Command: docker compose down
+Exit Code: 0
+
+ Container tiny-secure-market-redis-1 Stopping
+ Container tiny-secure-market-db-1 Stopping
+ Container tiny-secure-market-db-1 Stopped
+ Container tiny-secure-market-db-1 Removing
+ Container tiny-secure-market-db-1 Removed
+ Container tiny-secure-market-redis-1 Stopped
+ Container tiny-secure-market-redis-1 Removing
+ Container tiny-secure-market-redis-1 Removed
+ Network tiny-secure-market_default Removing
+ Network tiny-secure-market_default Removed
