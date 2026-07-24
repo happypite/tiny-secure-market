@@ -35,6 +35,8 @@ Tiny Secure Market은 Django 기반의 작은 중고거래 플랫폼입니다. �
 
 ## Docker Compose로 실행
 
+Windows PowerShell:
+
 ```powershell
 git clone https://github.com/happypite/tiny-secure-market.git
 cd tiny-secure-market
@@ -42,10 +44,25 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
+Linux / WSL / macOS:
+
+```bash
+git clone https://github.com/happypite/tiny-secure-market.git
+cd tiny-secure-market
+cp .env.example .env
+docker compose up --build
+```
+
 처음 실행 후 관리자 계정이 필요하면 새 터미널에서 아래 명령을 실행합니다.
 
 ```powershell
 docker compose exec web python manage.py createsuperuser
+```
+
+시연 데이터가 필요하면 컨테이너 안에서 아래 명령을 실행합니다.
+
+```powershell
+docker compose exec web python manage.py seed_demo
 ```
 
 브라우저에서 접속합니다.
@@ -58,6 +75,8 @@ http://127.0.0.1:8000
 
 먼저 PostgreSQL과 Redis를 실행해 둔 뒤 진행합니다. `.env.example`을 `.env`로 복사한 뒤 `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `REDIS_URL` 값을 로컬 환경에 맞게 수정합니다.
 
+Windows PowerShell:
+
 ```powershell
 git clone https://github.com/happypite/tiny-secure-market.git
 cd tiny-secure-market
@@ -66,6 +85,21 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 Copy-Item .env.example .env
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Linux / WSL / macOS:
+
+```bash
+git clone https://github.com/happypite/tiny-secure-market.git
+cd tiny-secure-market
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
@@ -111,6 +145,24 @@ python manage.py check
 bandit -r apps config -x "*/tests.py"
 pip-audit -r requirements.txt
 ```
+
+## 종료, 로그 확인, 초기화
+
+```powershell
+# 컨테이너 종료
+docker compose down
+
+# web 컨테이너 로그 확인
+docker compose logs -f web
+
+# 컨테이너와 데이터 볼륨까지 초기화
+docker compose down -v
+
+# 다시 빌드 및 실행
+docker compose up --build
+```
+
+`docker compose down -v`는 PostgreSQL 데이터와 업로드 미디어 볼륨을 삭제합니다. 기존 데이터가 필요하면 사용하지 마세요.
 
 ## 보안 관련 안내
 
